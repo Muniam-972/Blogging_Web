@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Margin</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+  <span class="logo" onclick="show('home')">The Margin</span>
+  <input type="search" id="searchBox" placeholder="Search…" onkeydown="if(event.key==='Enter')doSearch()">
+  <button onclick="doSearch()">Search</button>
+  <div id="navUser"></div>
+</nav>
+
+<div class="msg" id="msg"></div>
+
+<div class="page active" id="page-home">
+  <h1 class="hero">The Margin</h1>
+  <p class="tagline">Ideas worth reading. Stories that stick.</p>
+  <div class="filters" id="homeFilters"></div>
+  <div class="grid" id="homeGrid"></div>
+</div>
+
+<div class="page" id="page-search">
+  <button class="back-btn" onclick="show('home')">← Back</button>
+  <h2 id="searchHeading">Search</h2>
+  <p id="searchCount" style="color:#666;font-size:14px;margin-bottom:20px"></p>
+  <div class="grid" id="searchGrid"></div>
+</div>
+
+<div class="page" id="page-post">
+  <button class="back-btn" onclick="show('home')">← Back</button>
+  <div id="postContent"></div>
+</div>
+
+<div class="page" id="page-login">
+  <div class="auth-box">
+    <h2>Sign in</h2>
+    <p>Welcome back to The Margin</p>
+    <div id="loginErr"></div>
+    <label>Email</label>
+    <input type="email" id="loginEmail" placeholder="you@example.com">
+    <label>Password</label>
+    <input type="password" id="loginPw" placeholder="••••••••" onkeydown="if(event.key==='Enter')doLogin()">
+    <button onclick="doLogin()">Sign in →</button>
+    <p class="auth-switch">No account? <a onclick="show('register')">Join The Margin</a></p>
+    <p class="hint">Demo: admin@blog.com / admin123</p>
+  </div>
+</div>
+
+<div class="page" id="page-register">
+  <div class="auth-box">
+    <h2>Join The Margin</h2>
+    <p>Create a free account</p>
+    <div id="regErr"></div>
+    <label>Username</label>
+    <input type="text" id="regName" placeholder="your_handle">
+    <label>Email</label>
+    <input type="email" id="regEmail" placeholder="you@example.com">
+    <label>Password</label>
+    <input type="password" id="regPw" placeholder="At least 6 characters" onkeydown="if(event.key==='Enter')doRegister()">
+    <button onclick="doRegister()">Create account →</button>
+    <p class="auth-switch">Already a member? <a onclick="show('login')">Sign in</a></p>
+  </div>
+</div>
+
+<div class="page" id="page-admin">
+  <div class="admin-layout">
+    <nav class="admin-nav">
+      <a onclick="adminTab('dashboard')" id="tab-dashboard">Dashboard</a>
+      <a onclick="adminTab('posts')"     id="tab-posts">Posts</a>
+      <a onclick="adminTab('editor')"    id="tab-editor">New Post</a>
+      <a onclick="adminTab('comments')"  id="tab-comments">Comments</a>
+      <a onclick="adminTab('users')"     id="tab-users">Users</a>
+      <a onclick="adminTab('categories')" id="tab-categories">Categories</a>
+      <a onclick="show('home')" style="margin-top:auto;border-top:1px solid #333;color:#777">← View Site</a>
+    </nav>
+    <div class="admin-content" id="adminContent"></div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
